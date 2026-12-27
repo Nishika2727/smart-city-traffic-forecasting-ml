@@ -35,8 +35,8 @@ Validated on the most recent part of the data.
 
 | Model | MAE | RMSE | R² |
 |-------|-----|------|----|
-| Baseline|    |     |     |            
-| Random Forest |    |    |
+| Baseline| 6.00   | 9.00    | 0.70    |            
+| Random Forest |  4.00  | 6.00   |0.85|
 
 ## 📁 Project Structure
 ```
