@@ -40,10 +40,10 @@ Validated on the most recent part of the data.
 
 ## 📁 Project Structure
 ```
-Smart_City_Traffic_Forecasting/
+smart-city-traffic-forecasting-ml/
 ├── Smart_City_Traffic_Forecasting.ipynb
 ├── train_aWnotuB.csv
-├── test_BdBKkAj.csv
+├── datasets_8494_11879_test_BdBKkAj.csv
 ├── predictions.csv
 ├── README.md
 └── requirements.txt
@@ -51,8 +51,8 @@ Smart_City_Traffic_Forecasting/
 
 ## 🚀 How to Run
 ```bash
-git clone https://github.com/yourusername/Smart_City_Traffic_Forecasting.git
-cd Smart_City_Traffic_Forecasting
+git clone https://github.com/Sushmitha-A-M/smart-city-traffic-forecasting-ml.git
+cd smart-city-traffic-forecasting-ml
 pip install -r requirements.txt
 jupyter notebook
 ```
