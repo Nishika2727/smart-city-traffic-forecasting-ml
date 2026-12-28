@@ -1,175 +1,74 @@
 # 🚦 Smart City Traffic Pattern Forecasting using Machine Learning
 
 ## 📌 Project Overview
-
-Smart cities aim to improve urban living by using technology to optimize public services. One of the major challenges in urban environments is traffic congestion. This project focuses on forecasting traffic patterns at four city junctions using historical traffic data.
-
-The objective is to build a machine learning model that predicts the number of vehicles at different junctions based on date and time features. These predictions can help government authorities improve traffic management, optimize signal timings, and plan future infrastructure development.
-
----
+Traffic congestion is a major challenge in cities. This project forecasts the number of vehicles at four city junctions using historical traffic data, to help authorities manage traffic, adjust signal timings and plan infrastructure.
 
 ## 🎯 Problem Statement
-
-The government is transforming cities into smart cities and wants to develop a robust traffic management system. Traffic varies across weekdays, weekends, holidays, and different seasons. Predicting future traffic helps authorities prepare for congestion and make informed decisions for infrastructure planning.
-
----
+Traffic changes across hours, weekdays, weekends and seasons. The goal is to predict future vehicle counts so that authorities can prepare for congestion.
 
 ## 📂 Dataset
-
-The project uses two datasets:
-
-- **Training Dataset**
-  - DateTime
-  - Junction
-  - Vehicles (Target Variable)
-  - ID
-
-- **Test Dataset**
-  - DateTime
-  - Junction
-  - ID
-
-The goal is to predict the **Vehicles** column for the test dataset.
-
----
+| File | Columns |
+|------|---------|
+| Training | DateTime, Junction, Vehicles (target), ID |
+| Test | DateTime, Junction, ID |
 
 ## 🛠 Technologies Used
+Python, Pandas, NumPy, Matplotlib, Scikit-learn, Jupyter Notebook
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Scikit-learn
-- Jupyter Notebook
-
----
-
-## 📊 Machine Learning Workflow
-
-1. Data Loading
-2. Data Understanding
-3. Data Preprocessing
-4. Feature Engineering
-5. Exploratory Data Analysis (EDA)
-6. Train-Test Split
-7. Model Building
-8. Model Evaluation
-9. Traffic Prediction
-10. Result Export
-
----
+## 📊 Workflow
+1. Load and understand the data
+2. Preprocess and explore it
+3. Create date and time features
+4. Split by time (older data to train, recent data to validate)
+5. Compare a baseline with the model
+6. Predict on the test data and export results
 
 ## 🔍 Feature Engineering
+From `DateTime`: Year, Month, Day, Hour and Day of Week. `Junction` is also used. `ID` is left out.
 
-The following features were extracted from the DateTime column:
+## 🤖 Models
+- **Baseline:** average traffic for the same junction, weekday and hour
+- **Main model:** Random Forest Regressor
 
-- Year
-- Month
-- Day
-- Hour
-- Day of Week
+## 📈 Results
+Validated on the most recent part of the data.
 
-These engineered features improve the model's ability to learn traffic patterns.
-
----
-
-## 🤖 Machine Learning Model
-
-**Random Forest Regressor**
-
-The model was trained to predict vehicle count using historical traffic data.
-
----
-
-## 📈 Evaluation Metrics
-
-The model performance was evaluated using:
-
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R² Score
-
----
+| Model | MAE | RMSE | R² |
+|-------|-----|------|----|
+| Baseline| 11.97   | 17.44    | 0.59    |            
+| Random Forest |  5.38  | 9.37   |0.88|
 
 ## 📁 Project Structure
-
 ```
-Smart_City_Traffic_Forecasting/
-│
+smart-city-traffic-forecasting-ml/
 ├── Smart_City_Traffic_Forecasting.ipynb
 ├── train_aWnotuB.csv
-├── test_BdBKkAj.csv
+├── datasets_8494_11879_test_BdBKkAj.csv
 ├── predictions.csv
 ├── README.md
 └── requirements.txt
 ```
 
----
-
 ## 🚀 How to Run
-
-1. Clone this repository
-
 ```bash
-git clone https://github.com/yourusername/Smart_City_Traffic_Forecasting.git
-```
-
-2. Install the required libraries
-
-```bash
+git clone https://github.com/Sushmitha-A-M/smart-city-traffic-forecasting-ml.git
+cd smart-city-traffic-forecasting-ml
 pip install -r requirements.txt
-```
-
-3. Open the Jupyter Notebook
-
-```bash
 jupyter notebook
 ```
+Open the notebook and run all cells.
 
-4. Run all cells to train the model and generate predictions.
+## 🌍 Applications
+Signal optimization, congestion prediction, infrastructure planning, emergency routing and public transport planning.
 
----
-
-## 📊 Results
-
-- Successfully analyzed historical traffic patterns.
-- Performed feature engineering from date and time.
-- Built a Random Forest Regression model.
-- Predicted traffic volume for unseen test data.
-- Generated predictions for smart city traffic forecasting.
-
----
-
-## 🌍 Real-World Applications
-
-- Smart Traffic Signal Optimization
-- Congestion Prediction
-- Infrastructure Planning
-- Emergency Route Management
-- Public Transport Planning
-- Smart City Development
-
----
+## ⚠️ Limitations
+Weather, holidays, accidents and road works are not included, so unusual traffic may be predicted poorly.
 
 ## 📚 Future Improvements
-
-- Compare multiple regression models.
-- Implement ARIMA and Prophet for time-series forecasting.
-- Use XGBoost for improved prediction accuracy.
-- Build an interactive dashboard using Streamlit.
-- Deploy the model as a web application.
-
----
+- Add weekend and holiday features
+- Compare XGBoost, ARIMA and Prophet
+- Build and deploy a Streamlit dashboard
 
 ## 👩‍💻 Author
-
 **Nishika**
-
 B.Tech Artificial Intelligence and Data Science
-
-Passionate about Machine Learning, Data Science, Artificial Intelligence, and Smart City Technologies.
-
----
-
-⭐ If you found this project useful, consider giving this repository a star!
